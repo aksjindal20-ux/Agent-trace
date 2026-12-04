@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import {
-  BookOpen,
   ClipboardPaste,
   Layers,
   Play,
@@ -12,7 +11,6 @@ interface HeaderBarProps {
   session: TraceSession | null;
   onLoadDemo: () => void;
   onOpenPasteModal: () => void;
-  onOpenReadmeModal: () => void;
   onUploadFile: (file: File) => void;
   onShowDropzone: () => void;
 }
@@ -21,7 +19,6 @@ export function HeaderBar({
   session,
   onLoadDemo,
   onOpenPasteModal,
-  onOpenReadmeModal,
   onUploadFile,
   onShowDropzone,
 }: HeaderBarProps) {
@@ -103,16 +100,6 @@ export function HeaderBar({
         >
           <ClipboardPaste className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
           <span className="hidden sm:inline">Paste Log</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onOpenReadmeModal}
-          aria-label="GitHub README"
-          className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-zinc-100 bg-zinc-900/60 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-        >
-          <BookOpen className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
-          <span className="hidden lg:inline">GitHub README</span>
         </button>
       </div>
     </header>

@@ -10,7 +10,6 @@ import { TimelineScrubber } from './components/TimelineScrubber';
 import { StepInspector } from './components/StepInspector';
 import { EmptyDropzone } from './components/EmptyDropzone';
 import { PasteLogModal } from './components/PasteLogModal';
-import { ReadmeModal } from './components/ReadmeModal';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 
@@ -35,7 +34,6 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [parseError, setParseError] = useState<ParseError | null>(null);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
-  const [isReadmeModalOpen, setIsReadmeModalOpen] = useState(false);
   const [isGlobalDragging, setIsGlobalDragging] = useState(false);
   const [mobilePane, setMobilePane] = useState<'timeline' | 'inspector'>('inspector');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -184,7 +182,7 @@ export default function App() {
   // Keyboard arrow navigation (Up/Left = Previous, Down/Right = Next)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (isPasteModalOpen || isReadmeModalOpen || !session) return;
+      if (isPasteModalOpen || !session) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
@@ -202,7 +200,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrevious, isPasteModalOpen, isReadmeModalOpen, session]);
+  }, [goNext, goPrevious, isPasteModalOpen, session]);
 
   // Global drag-and-drop when a session is already open
   const handleWindowDragOver = (e: React.DragEvent) => {
@@ -259,7 +257,6 @@ export default function App() {
         session={session}
         onLoadDemo={handleLoadDemo}
         onOpenPasteModal={() => setIsPasteModalOpen(true)}
-        onOpenReadmeModal={() => setIsReadmeModalOpen(true)}
         onUploadFile={handleUploadFile}
         onShowDropzone={() => {
           setSession(null);
@@ -395,13 +392,6 @@ export default function App() {
         isOpen={isPasteModalOpen}
         onClose={() => setIsPasteModalOpen(false)}
         onSubmitRawLog={loadRawLog}
-      />
-
-      <ReadmeModal
-        isOpen={isReadmeModalOpen}
-        onClose={() => setIsReadmeModalOpen(false)}
-        onCopy={copyToClipboard}
-        onDownload={downloadFile}
       />
 
       {/* Toast Feedback */}

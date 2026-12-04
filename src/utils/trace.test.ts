@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { computeLineDiff, buildSplitRows, countDiffStats, tokenizeCodeLine } from './diff';
 import { parseAgentLog, formatBytes, formatTokens } from './parser';
-import { generateMarkdownReport, AGENTTRACE_README } from './markdown';
+import { generateMarkdownReport } from './markdown';
 import { DEMO_SESSION_FILENAME, DEMO_SESSION_JSONL, SAMPLE_STANDARD_JSON } from '../data/demoSession';
 
 test('demo Claude Code .jsonl transcript parses into 8 steps covering all badge kinds', () => {
@@ -81,7 +81,7 @@ test('tokenizeCodeLine identifies keywords, strings, comments, and numbers', () 
   assert.ok(tokens.some((t) => t.category === 'comment' && t.value.includes('skew ms')));
 });
 
-test('markdown report exporter and built-in README contain required sections', () => {
+test('markdown report exporter contains required sections', () => {
   const parsed = parseAgentLog(DEMO_SESSION_JSONL, DEMO_SESSION_FILENAME);
   assert.equal(parsed.ok, true);
   if (!parsed.ok) return;
@@ -91,10 +91,6 @@ test('markdown report exporter and built-in README contain required sections', (
   assert.ok(md.includes('Context Window Spike Warnings'));
   assert.ok(md.includes('```diff'));
   assert.ok(md.includes('<details>'));
-
-  assert.ok(AGENTTRACE_README.includes('# AgentTrace'));
-  assert.ok(AGENTTRACE_README.includes('MIT © aks'));
-  assert.ok(AGENTTRACE_README.includes('img.shields.io/badge'));
 
   assert.equal(formatBytes(512), '512 B');
   assert.equal(formatBytes(2048), '2.0 KB');
