@@ -1,0 +1,6 @@
+{
+  "name": "AgentTrace",
+  "description": "Open-source Session Replay & Diff Viewer for AI coding agent logs (.jsonl transcripts and standard JSON agent logs).",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
